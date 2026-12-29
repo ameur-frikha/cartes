@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f2937">
+  <title>Mes cartes</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- En-tête -->
+  <header class="topbar">
+    <h1>Mes cartes</h1>
+    <div class="actions">
+      <button id="btn-reorder" class="icon-btn" aria-label="Réorganiser" title="Réorganiser">↕</button>
+      <button id="btn-sync" class="icon-btn" aria-label="Synchroniser" title="Synchroniser">⟳</button>
+      <button id="btn-settings" class="icon-btn" aria-label="Réglages" title="Réglages">⚙</button>
+    </div>
+  </header>
+
+  <!-- Liste -->
+  <main id="view-list">
+    <div id="reorder-bar" class="reorder-bar" hidden>
+      <span>Glisse les cartes par ⠿</span>
+      <button id="btn-alpha">Ordre A-Z</button>
+      <button id="btn-done" class="primary">OK</button>
+    </div>
+    <div id="toolbar" class="toolbar">
+      <input id="search" type="search" placeholder="Rechercher une enseigne…" autocomplete="off">
+      <div id="filters" class="chips"></div>
+    </div>
+    <p id="status" class="status"></p>
+    <ul id="cards" class="grid"></ul>
+    <div id="empty" class="empty" hidden>
+      <p>Aucune carte pour l'instant.</p>
+      <p>Configure l'URL Apps Script et la clé dans ⚙, puis appuie sur ⟳.</p>
+    </div>
+  </main>
+
+  <!-- Affichage plein écran d'une carte -->
+  <section id="view-card" class="card-view" hidden>
+    <button id="btn-close" class="close" aria-label="Fermer">✕</button>
+    <img id="cv-logo" class="cv-logo" alt="" hidden>
+    <h2 id="cv-title"></h2>
+    <div class="barcode-box">
+      <svg id="cv-barcode"></svg>
+    </div>
+    <p id="cv-number" class="number"></p>
+    <p id="cv-warn" class="warn" hidden></p>
+  </section>
+
+  <!-- Réglages -->
+  <dialog id="dlg-settings">
+    <form method="dialog" id="settings-form">
+      <h2>Réglages</h2>
+      <label>URL de l'Apps Script (…/exec)
+        <input id="set-url" type="url" placeholder="https://script.google.com/macros/s/…/exec" required>
+      </label>
+      <label>Clé secrète
+        <input id="set-key" type="password" autocomplete="off" required>
+      </label>
+      <p class="muted small">Stockées uniquement sur ce téléphone.</p>
+      <div class="row">
+        <button type="button" id="btn-clear" class="danger">Effacer les données</button>
+        <span class="spacer"></span>
+        <button value="cancel" formnovalidate>Annuler</button>
+        <button id="btn-save" value="save" class="primary">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="barcode.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
